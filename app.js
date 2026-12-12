@@ -144,7 +144,7 @@ authForm.addEventListener('submit', async (event) => {
     ? await supabaseClient.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: window.location.href.split('#')[0] },
+      options: { emailRedirectTo: window.location.origin + window.location.pathname },
     })
     : await supabaseClient.auth.signInWithPassword({ email, password });
   authButtons.forEach((button) => { button.disabled = false; });
