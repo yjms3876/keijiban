@@ -7,6 +7,8 @@
   <meta name="description" content="気軽にひとことを投稿できる、シンプルな掲示板です。">
   <title>みんなの掲示板</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -37,6 +39,25 @@
 
     <div class="content-grid">
       <section class="composer panel" aria-labelledby="composer-title">
+        <section class="auth-panel" aria-labelledby="auth-title">
+          <div class="auth-heading">
+            <div>
+              <h2 id="auth-title">ログイン</h2>
+              <p id="auth-status" role="status" aria-live="polite">メールアドレスでログインすると投稿できます。</p>
+            </div>
+            <button id="sign-out-button" class="secondary-button" type="button" hidden>ログアウト</button>
+          </div>
+          <form id="auth-form" class="auth-form">
+            <label for="email">メールアドレス</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="password">パスワード</label>
+            <input id="password" name="password" type="password" minlength="6" autocomplete="current-password" required>
+            <div class="auth-actions">
+              <button class="secondary-button" type="submit" data-auth-action="signin">ログイン</button>
+              <button class="secondary-button" type="submit" data-auth-action="signup">新規登録</button>
+            </div>
+          </form>
+        </section>
         <div class="section-heading">
           <span class="heading-icon" aria-hidden="true">✎</span>
           <div>
@@ -46,16 +67,16 @@
         </div>
         <form id="post-form">
           <label for="author">お名前</label>
-          <input id="author" name="author" type="text" maxlength="30" placeholder="例：さくら" autocomplete="name" required>
+          <input id="author" name="author" type="text" maxlength="30" placeholder="例：さくら" autocomplete="name" required disabled>
           <label for="message">メッセージ</label>
-          <textarea id="message" name="message" rows="5" maxlength="500" placeholder="最近あったこと、好きなことなど…" required></textarea>
+          <textarea id="message" name="message" rows="5" maxlength="500" placeholder="最近あったこと、好きなことなど…" required disabled></textarea>
           <div class="form-footer">
             <span id="char-count" class="char-count">0 / 500</span>
-            <button class="submit-button" type="submit">投稿する <span aria-hidden="true">→</span></button>
+            <button class="submit-button" type="submit" disabled>投稿する <span aria-hidden="true">→</span></button>
           </div>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="privacy-note"><span aria-hidden="true">♡</span> 投稿はこのブラウザーに保存されます</p>
+        <p class="privacy-note"><span aria-hidden="true">♡</span> 投稿は全ての端末で共有されます。削除できるのは自分の投稿だけです。</p>
       </section>
 
       <section class="posts-section" aria-labelledby="posts-title">
